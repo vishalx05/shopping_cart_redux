@@ -1,17 +1,16 @@
+import CartPage from './components/CartPage'
+import Home from './components/Home'
+import ProductDetail from './components/ProductDetail'
+import {Routes,Route} from 'react-router-dom'
 
-import Navbar from './components/Navbar'
-import Tabs from './components/Tabs'
-import Card from './components/Card'
-import ResultGrid from './components/ResultGrid'
 const App = () => {
 
     return (
-    <div>
-      <Navbar />
-    <Tabs />
-    <Card />
-    <ResultGrid />
-    </div>
+    <Routes>
+      <Route path='/' element={<Home/>} />
+      <Route path='/product-detail/:id' element={<ProductDetail/>} />
+      <Route path='/cart' element={<CartPage/>} />
+    </Routes>
   )
 }
 

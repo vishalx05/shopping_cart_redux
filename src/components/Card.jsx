@@ -1,8 +1,22 @@
 import React from "react";
-
+import { useDispatch } from "react-redux";
+import { addProduct } from "../redux/features/productDetailSlice";
+import { Navigate, useNavigate } from "react-router-dom";
+import { addToCollection } from "../redux/features/collectionSLice";
 const Card = ({ item }) => {
+  const navigate=useNavigate()
+  const dispatch=useDispatch()
   if (!item) return null; // safety check
+  const viewDetail=(data)=>{
 
+      dispatch(addProduct(data))
+      navigate(`/product-detail/${data.id}`)
+  }
+
+  const addCollection=(item)=>{
+      dispatch(addToCollection(item))
+      console.log("added")
+  }
   return (
     <div className="card bg-base-100 shadow-sm border">
       <figure>
@@ -26,19 +40,31 @@ const Card = ({ item }) => {
         <div className="card-actions justify-between items-center">
           <div >
 
-          <span className="font-bold px-4 text-xl">${item.price}</span>
-          <span className="font-bold px-4">{item.rating}</span>
+          <span className="font-bold px-4 text-xl">₹{item.price}</span>
+        <div className="flex items-center gap-2">
+
+         <div className="rating rating-sm">
+            {[1,2,3,4,5].map((star)=>(
+              <input type="radio" checked={star<=Math.round(item.rating || 0)} readOnly key={star} className="mask mask-star-2 bg-orange-400" />
+            ))
+
+            }
+         </div>
+          <span className="text-sm">
+              ({item.rating || "No rating"})
+            </span>
+        </div>
 
           </div>
           <div className="flex gap-4">
 
 
-          <button className="btn bg-orange-400 btn-primary btn-sm">
+          <button onClick={()=>viewDetail(item)} className="btn bg-orange-400 btn-primary btn-sm">
             View Detail
           </button>
 
-          <button className="btn btn-primary btn-sm">
-            Buy Now
+          <button onClick={()=>addCollection(item)} className="btn btn-primary btn-sm">
+            Add To Cart
           </button>
           </div>
         </div>
